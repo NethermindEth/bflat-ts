@@ -104,7 +104,7 @@ The runtime packages (`bflat_extlib` in each `package.xml`) can be overridden gl
 | `zisk_image` | ZisK Docker image (default: the pinned one) |
 | `bflat_image` | bflat Docker image for riscv64, or a list `arch=image,...` (`TS_BFLAT_IMAGE`) |
 | `bflat_riscv32_image` | bflat Docker image for riscv32 |
-| `require_pass` | Fail when a test fails, not only when the run fails |
+| `require_pass` | Fail when a test fails, not only when the run fails (default: true, also on a push and a pull request) |
 | `extlib` | Runtime package overrides, a list `platform=package,...` (`TS_BFLAT_EXTLIB`) |
 | `codegenopt` | Extra `--codegenopt` values, a list `name=value,...` (`TS_BFLAT_CODEGENOPT`) |
 
