@@ -115,18 +115,16 @@ tsapi_zkvm_run(tsapi_zkvm_runner *runner,
      * Both images have the harness as their ENTRYPOINT, so the arguments are
      * the harness's own:
      *   sp1runner      <elf> <input> [<expected-hex>]
-     *   openvm-runelf  <elf> <openvm.toml|-> <input>
+     *   openvm-runelf  <elf> <input>
+     * An openvm-runelf older than the v2.x.0 line takes <openvm.toml> between
+     * the two; it gets one only when the caller names it.
      */
     zkvm_argv[zkvm_argc++] = bin_path.ptr;
 
     if (runner->target == TSAPI_ZKVM_TARGET_OPENVM)
     {
-        if (openvm_config == NULL ||
-            strcmp(openvm_config, TSAPI_ZKVM_OPENVM_BUILTIN_CONFIG) == 0)
-        {
-            zkvm_argv[zkvm_argc++] = TSAPI_ZKVM_OPENVM_BUILTIN_CONFIG;
-        }
-        else
+        if (openvm_config != NULL &&
+            strcmp(openvm_config, TSAPI_ZKVM_OPENVM_BUILTIN_CONFIG) != 0)
         {
             te_string_append(&config_path, "%s/%s",
                              TSAPI_ZKVM_MOUNT_TARGET, openvm_config);
