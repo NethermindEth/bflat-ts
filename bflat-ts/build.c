@@ -36,8 +36,9 @@
  *                        or @c - for the pinned default: built from
  *                        bflat-sp1 / bflat-openvm, or
  *                        #TSAPI_AIRBENDER_DEFAULT_IMAGE
- * @param openvm_config   openvm.toml filename next to the binary, or @c - to
- *                        use the extension set shipped in the harness image
+ * @param openvm_config   openvm.toml filename next to the binary, for a
+ *                        harness image that takes one, or @c - to use the
+ *                        extension set built into the harness
  * @param zisk_image      Zisk Docker image to use when running @c zisk /
  *                        @c zisk_sim binaries, or empty for
  *                        #TSAPI_ZISK_DEFAULT_IMAGE

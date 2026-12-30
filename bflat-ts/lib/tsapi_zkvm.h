@@ -46,8 +46,8 @@ extern "C" {
 #define TSAPI_ZKVM_MOUNT_TARGET  "/n"
 
 /**
- * Tells the OpenVM harness to use the extension set shipped in its image
- * rather than a caller-supplied openvm.toml.
+ * Leaves the OpenVM harness on the extension set built into it: no
+ * openvm.toml is passed.
  */
 #define TSAPI_ZKVM_OPENVM_BUILTIN_CONFIG "-"
 
@@ -116,8 +116,9 @@ extern te_errno tsapi_zkvm_runner_create(rcf_rpc_server    *rpcs,
  * @param input_bin     Filename of the input inside @p binary_dir
  * @param openvm_config For #TSAPI_ZKVM_TARGET_OPENVM, filename of an
  *                      openvm.toml inside @p binary_dir, or
- *                      #TSAPI_ZKVM_OPENVM_BUILTIN_CONFIG / @c NULL to use the
- *                      one shipped in the image. Ignored for SP1.
+ *                      #TSAPI_ZKVM_OPENVM_BUILTIN_CONFIG / @c NULL to pass
+ *                      none. The pinned harness takes none; only one older
+ *                      than the v2.x.0 line does. Ignored for SP1.
  *
  * @return Job handle, or @c NULL on failure
  */
