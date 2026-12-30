@@ -39,8 +39,8 @@ extern "C" {
  */
 #define TSAPI_BFLAT_DEFAULT_IMAGE \
     "nethermindeth/bflat-riscv64-11:" \
-    "3e6703196d4a350e61344168b1332b77ed3e8092@sha256:" \
-    "7433a423863fee75426a5c544cf70b997cdafdf76f70f57f8488261e1750b5cc"
+    "26073a5c3a7f360a505e042743dc42d107d95509@sha256:" \
+    "015e8566bb1e06ffc1fa1c9f830eca65ff6ce0d53da988272f3d098f01b76b35"
 
 /**
  * Compile-time default bflat Docker image for @c --arch @c riscv32: the image
@@ -50,8 +50,8 @@ extern "C" {
  */
 #define TSAPI_BFLAT_RISCV32_DEFAULT_IMAGE \
     "nethermindeth/bflat-riscv64-11-riscv32:" \
-    "3e6703196d4a350e61344168b1332b77ed3e8092@sha256:" \
-    "4882cdff7be52c6ace87b1ee711e9d9da92f78245326bb1bf452521eb928597f"
+    "26073a5c3a7f360a505e042743dc42d107d95509@sha256:" \
+    "dbe41a88532fb5c0c36a2796b0cf7db07a0f880b4dc5ed904fd0bb75983720f0"
 
 /**
  * Resolve the bflat Docker image that builds for @p arch, applying the

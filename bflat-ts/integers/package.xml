@@ -58,11 +58,11 @@
                 <value>600000</value>
             </arg>
             <arg name="bflat_extlib" list="target">
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.158/nethermind.ziskos.runtime.1.4.0-alpha.158.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.158/nethermind.ziskos.runtime.1.4.0-alpha.158.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.sp1.runtime/6.9.0.93/nethermind.sp1.runtime.6.9.0.93.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.openvm.runtime/2.1.0.83/nethermind.openvm.runtime.2.1.0.83.nupkg</value>
-                <value>https://github.com/NethermindEth/bflat-airbender/releases/download/v1.0.9/libairbender-riscv32.tar.gz#libairbender.bflat.manifest</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.163/nethermind.ziskos.runtime.1.4.0-alpha.163.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.163/nethermind.ziskos.runtime.1.4.0-alpha.163.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.sp1.runtime/6.9.0.99/nethermind.sp1.runtime.6.9.0.99.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.openvm.runtime/2.1.0.92/nethermind.openvm.runtime.2.1.0.92.nupkg</value>
+                <value>https://github.com/NethermindEth/bflat-airbender/releases/download/v1.0.12/libairbender-riscv32.tar.gz#libairbender.bflat.manifest</value>
             </arg>
             <arg name="qemu_path">
                 <value>/usr/bin/qemu-riscv64-static</value>
@@ -109,10 +109,10 @@
                 <value>openvm</value>
             </arg>
             <arg name="bflat_extlib" list="target">
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.158/nethermind.ziskos.runtime.1.4.0-alpha.158.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.158/nethermind.ziskos.runtime.1.4.0-alpha.158.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.sp1.runtime/6.9.0.93/nethermind.sp1.runtime.6.9.0.93.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.openvm.runtime/2.1.0.83/nethermind.openvm.runtime.2.1.0.83.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.163/nethermind.ziskos.runtime.1.4.0-alpha.163.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.163/nethermind.ziskos.runtime.1.4.0-alpha.163.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.sp1.runtime/6.9.0.99/nethermind.sp1.runtime.6.9.0.99.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.openvm.runtime/2.1.0.92/nethermind.openvm.runtime.2.1.0.92.nupkg</value>
             </arg>
             <arg name="cs_file">
                 <value>int_extension_matrix_a.cs</value>
@@ -135,10 +135,10 @@
                 <value>openvm</value>
             </arg>
             <arg name="bflat_extlib" list="target">
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.158/nethermind.ziskos.runtime.1.4.0-alpha.158.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.158/nethermind.ziskos.runtime.1.4.0-alpha.158.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.sp1.runtime/6.9.0.93/nethermind.sp1.runtime.6.9.0.93.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.openvm.runtime/2.1.0.83/nethermind.openvm.runtime.2.1.0.83.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.163/nethermind.ziskos.runtime.1.4.0-alpha.163.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.163/nethermind.ziskos.runtime.1.4.0-alpha.163.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.sp1.runtime/6.9.0.99/nethermind.sp1.runtime.6.9.0.99.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.openvm.runtime/2.1.0.92/nethermind.openvm.runtime.2.1.0.92.nupkg</value>
             </arg>
             <arg name="cs_file">
                 <value>int_extension_matrix_b.cs</value>
@@ -161,10 +161,10 @@
                 <value>openvm</value>
             </arg>
             <arg name="bflat_extlib" list="target">
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.158/nethermind.ziskos.runtime.1.4.0-alpha.158.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.158/nethermind.ziskos.runtime.1.4.0-alpha.158.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.sp1.runtime/6.9.0.93/nethermind.sp1.runtime.6.9.0.93.nupkg</value>
-                <value>https://api.nuget.org/v3-flatcontainer/nethermind.openvm.runtime/2.1.0.83/nethermind.openvm.runtime.2.1.0.83.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.163/nethermind.ziskos.runtime.1.4.0-alpha.163.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.ziskos.runtime/1.4.0-alpha.163/nethermind.ziskos.runtime.1.4.0-alpha.163.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.sp1.runtime/6.9.0.99/nethermind.sp1.runtime.6.9.0.99.nupkg</value>
+                <value>https://api.nuget.org/v3-flatcontainer/nethermind.openvm.runtime/2.1.0.92/nethermind.openvm.runtime.2.1.0.92.nupkg</value>
             </arg>
             <arg name="cs_file">
                 <value>int_extension_matrix_c.cs</value>
@@ -217,7 +217,7 @@
                 <value>airbender</value>
             </arg>
             <arg name="bflat_extlib" list="target">
-                <value>https://github.com/NethermindEth/bflat-airbender/releases/download/v1.0.9/libairbender-riscv32.tar.gz#libairbender.bflat.manifest</value>
+                <value>https://github.com/NethermindEth/bflat-airbender/releases/download/v1.0.12/libairbender-riscv32.tar.gz#libairbender.bflat.manifest</value>
             </arg>
             <arg name="bflat_codegenopt">
                 <value>JitZkRev8=1</value>

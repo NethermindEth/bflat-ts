@@ -39,8 +39,8 @@ extern "C" {
 
 /** OpenVM execution harness, pinned by digest. */
 #define TSAPI_ZKVM_OPENVM_DEFAULT_IMAGE \
-    "nethermindeth/openvm-runner:v2.1.0-rv64@sha256:" \
-    "7172d3f5f7541e3112c05659dbe65a88321bed2c44ee61f938c15c24a2bd91e9"
+    "nethermindeth/openvm-runner:v2.x.0-rv64@sha256:" \
+    "d7683060be5f1a7ccb02b622c693fc06a52a06fa7ed34396528c0b292b751fab"
 
 /** Mount point inside the harness container for host binaries */
 #define TSAPI_ZKVM_MOUNT_TARGET  "/n"

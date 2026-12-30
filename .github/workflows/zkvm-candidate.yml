@@ -617,7 +617,8 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: bflat-ts-junit
+          # One artifact per part of the suite.
+          pattern: bflat-ts-junit*
           path: report/bflat-ts
 
       - name: Download the A/B summary
