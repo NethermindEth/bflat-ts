@@ -43,7 +43,7 @@ on:
         description: "fail when a test fails, not only when the run fails"
         required: false
         type: boolean
-        default: false
+        default: true
       extlib:
         description: "runtime package overrides, a list platform=package,... with zisk, zisk_sim, sp1, openvm, airbender (empty = the packages of each package.xml)"
         required: false
@@ -82,7 +82,7 @@ on:
       require_pass:
         required: false
         type: boolean
-        default: false
+        default: true
       extlib:
         required: false
         type: string
@@ -331,5 +331,7 @@ jobs:
         with:
           report_paths: junit.xml
           check_name: JUnit Test Report (${{ matrix.run.name }})
-          require_tests: ${{ inputs.require_pass == true }}
-          fail_on_failure: ${{ inputs.require_pass == true }}
+          # A push or a pull request has no inputs, and there an empty value
+          # equals false: compare as text, so that only an explicit false counts.
+          require_tests: ${{ format('{0}', inputs.require_pass) != 'false' }}
+          fail_on_failure: ${{ format('{0}', inputs.require_pass) != 'false' }}
