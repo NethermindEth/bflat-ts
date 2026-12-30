@@ -23,6 +23,10 @@ on:
         description: "test path(s), space/comma-separated, e.g. bflat-ts/tls/basic bflat-ts/http/get (empty = all)"
         required: false
         type: string
+      part:
+        description: "part of the suite to run: 1, 2 or 3 (empty = all three, one after another); not with test"
+        required: false
+        type: string
       zisk_image:
         description: "Zisk Docker image override (empty = default)"
         required: false
@@ -63,6 +67,9 @@ on:
       test:
         required: false
         type: string
+      part:
+        required: false
+        type: string
       zisk_image:
         required: false
         type: string
@@ -89,7 +96,91 @@ on:
         required: true
 
 jobs:
+  # The whole suite takes over six hours, the limit of a GitHub-hosted job, so
+  # it runs in parts, each a job and a run of its own on zk-testing.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      runs: ${{ steps.plan.outputs.runs }}
+    steps:
+      - name: Check out the suite under test
+        uses: actions/checkout@v4
+        with:
+          repository: NethermindEth/bflat-ts
+          # The same branch as BFLAT_BRANCH below.
+          ref: ${{ inputs.bflat_branch || (github.repository == 'NethermindEth/bflat-ts' && (github.head_ref || github.ref_name)) || 'main' }}
+          sparse-checkout: bflat-ts/package.xml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Split the suite
+        id: plan
+        env:
+          TEST: ${{ inputs.test || '' }}
+          PART: ${{ inputs.part || '' }}
+        run: |
+          python3 -I - <<'PY'
+          import json
+          import os
+          import sys
+          import xml.etree.ElementTree as ET
+
+          # About two hours each. A package that no part names goes to the last
+          # one, so a new package runs without a change here.
+          PARTS = [
+              "simple memory calls",
+              "integers softfloat alignment",
+              "",
+          ]
+
+          test, part = os.environ["TEST"].strip(), os.environ["PART"].strip()
+          count = len(PARTS)
+          if test and part:
+              sys.exit("::error::test and part exclude each other")
+          if part and part not in map(str, range(1, count + 1)):
+              sys.exit("::error::part: not a number from 1 to %d" % count)
+
+          if test:
+              runs = [{"name": "selected tests", "test": test, "suffix": ""}]
+          else:
+              root = ET.parse("bflat-ts/package.xml").getroot()
+              packages = [p.get("name") for p in root.findall("./session/run/package")]
+              if not packages:
+                  sys.exit("::error::bflat-ts/package.xml: no packages")
+              parts = [[p for p in packages if p in names.split()] for names in PARTS]
+              named = {p for names in parts for p in names}
+              parts[-1] += [p for p in packages if p not in named]
+              runs = [
+                  {
+                      "name": "part %d of %d" % (i, count),
+                      "test": ",".join("bflat-ts/" + p for p in names),
+                      "suffix": "-%d" % i,
+                  }
+                  for i, names in enumerate(parts, 1)
+                  # An empty list would run the whole suite.
+                  if names and part in ("", str(i))
+              ]
+              if not runs:
+                  sys.exit("::error::nothing to run")
+
+          for run in runs:
+              print("%s: %s" % (run["name"], run["test"]))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("runs=%s\n" % json.dumps(runs))
+          PY
+
   compiler-tests:
+    needs: plan
+    name: compiler-tests (${{ matrix.run.name }})
+    strategy:
+      # One at a time: zk-testing has the memory for one run.
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        run: ${{ fromJSON(needs.plan.outputs.runs) }}
     runs-on: ubuntu-latest
     permissions:
       checks: write
@@ -105,7 +196,7 @@ jobs:
           BFLAT_BRANCH: ${{ inputs.bflat_branch || (github.repository == 'NethermindEth/bflat-ts' && (github.head_ref || github.ref_name)) || 'main' }}
           NETHERMIND_BRANCH: ${{ inputs.nethermind_branch || '' }}
           FULL: ${{ inputs.full == true && '1' || '' }}
-          TEST: ${{ inputs.test || '' }}
+          TEST: ${{ matrix.run.test }}
           ZISK_IMAGE: ${{ inputs.zisk_image || '' }}
           BFLAT_IMAGE: ${{ inputs.bflat_image || '' }}
           BFLAT_RISCV32_IMAGE: ${{ inputs.bflat_riscv32_image || '' }}
@@ -231,7 +322,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bflat-ts-junit
+          name: bflat-ts-junit${{ matrix.run.suffix }}
           path: junit.xml
           if-no-files-found: ignore
       - name: Publish test report
@@ -239,5 +330,6 @@ jobs:
         if: always()
         with:
           report_paths: junit.xml
+          check_name: JUnit Test Report (${{ matrix.run.name }})
           require_tests: ${{ inputs.require_pass == true }}
           fail_on_failure: ${{ inputs.require_pass == true }}

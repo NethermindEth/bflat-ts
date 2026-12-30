@@ -100,12 +100,15 @@ The runtime packages (`bflat_extlib` in each `package.xml`) can be overridden gl
 | `nethermind_branch` | Nethermind branch (default: the default one) |
 | `full` | Run the full test suite (`--full`) |
 | `test` | Test paths, space or comma separated (default: all) |
+| `part` | Part of the suite to run, `1`, `2` or `3` (default: all three, one after another); not with `test` |
 | `zisk_image` | ZisK Docker image (default: the pinned one) |
 | `bflat_image` | bflat Docker image for riscv64, or a list `arch=image,...` (`TS_BFLAT_IMAGE`) |
 | `bflat_riscv32_image` | bflat Docker image for riscv32 |
 | `require_pass` | Fail when a test fails, not only when the run fails |
 | `extlib` | Runtime package overrides, a list `platform=package,...` (`TS_BFLAT_EXTLIB`) |
 | `codegenopt` | Extra `--codegenopt` values, a list `name=value,...` (`TS_BFLAT_CODEGENOPT`) |
+
+The whole suite takes over six hours, the limit of a GitHub-hosted job, so the workflow runs it in three parts of about two hours, each with its own report. A caller that waits for the workflow in a job of its own starts each `part` separately, or that job reaches the same limit. The parts are listed in the `plan` job; a package that no part names runs in the last one.
 
 The workflow refuses a malformed `extlib` or `codegenopt` before it queues a run. A caller passes the secrets `HORIZON_HOOK_TOKEN` and `HORIZON_API_TOKEN` (or `secrets: inherit`) and grants `checks: write` and `contents: read`:
 
